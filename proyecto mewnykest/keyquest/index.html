@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEWNY KeyQuest - La Aventura del Código</title>
+</head>
+<body>
+    <body>
+    <div class="game-container">
+        <!-- Pantalla de Carga -->
+        <div id="loading-screen" class="screen loading-screen active">
+            <div class="loading-animation"></div>
+            <h1>MEWNY KeyQuest</h1>
+            <p>Compilando la aventura...</p>
+        </div>
+        
+        <!-- Menú Principal -->
+        <div id="main-menu" class="screen">
+            <h1>MEWNY KeyQuest</h1>
+            <div class="menu-buttons">
+                <button class="game-button" onclick="showScreen('game-screen')">Iniciar Aventura</button>
+                <button class="game-button" onclick="showScreen('instructions-screen')">Instrucciones</button>
+                <button class="game-button" onclick="resetProgress()">Reiniciar Partida</button>
+            </div>
+        </div>
+        
+        <!-- Pantalla de Juego (Mapa) -->
+        <div id="game-screen" class="screen">
+            <h1>Mapa del Código Fuente</h1>
+            <div class="key-counter">
+                <span class="key-icon">🔑</span>
+                Llaves: <span id="key-count">0</span>/5
+            </div>
+            
+            <div class="game-map">
+                <div class="zone" onclick="enterZone(1)">
+                    <div class="zone-icon">🧩</div>
+                    <h3>Zona 1</h3>
+                    <p>Lógica Algorítmica</p>
+                </div>
+                <div class="zone" onclick="enterZone(2)">
+                    <div class="zone-icon">📜</div>
+                    <h3>Zona 2</h3>
+                    <p>Trivia Tech</p>
+                </div>
+                <div class="zone" onclick="enterZone(3)">
+                    <div class="zone-icon">🧠</div>
+                    <h3>Zona 3</h3>
+                    <p>Memoria de Sintaxis</p>
+                </div>
+                <div class="zone" onclick="enterZone(4)">
+                    <div class="zone-icon">🔐</div>
+                    <h3>Zona 4</h3>
+                    <p>Comentarios Cifrados</p>
+                </div>
+                <div class="zone" onclick="enterZone(5)">
+                    <div class="zone-icon">⚡</div>
+                    <h3>Zona 5</h3>
+                    <p>Depuración Rápida</p>
+                </div>
+                <div class="zone" onclick="enterZone(6)">
+                    <div class="zone-icon">🏆</div>
+                    <h3>Final</h3>
+                    <p>El Repositorio Maestro</p>
+                </div>
+            </div>
+            
+            <button class="back-button" onclick="showScreen('main-menu')">Volver al Menú</button>
+        </div>
+
+        <!-- Pantallas de Zonas (Generadas dinámicamente) -->
+        <div id="zone-screen" class="screen">
+            <h2 id="zone-title">Zona Título</h2>
+            <div class="zone-challenge">
+                <div id="challenge-container">
+                    <!-- El contenido del reto se inyectará aquí con JS -->
+                </div>
+            </div>
+            <button class="back-button" onclick="showScreen('game-screen')">Volver al Mapa</button>
+        </div>
+        
+        <!-- Pantalla de Instrucciones -->
+        <div id="instructions-screen" class="screen">
+            <h2>La Leyenda del Código Fuente</h2>
+            <div class="instructions-list">
+                <p>Un legendario programador escondió el código fuente de su obra maestra. Para acceder a él, debes demostrar tu valía superando 5 desafíos que pondrán a prueba tus habilidades de lógica, conocimiento y memoria.</p>
+                <ol>
+                    <li>Explora el mapa y elige una zona para comenzar tu desafío.</li>
+                    <li>Cada zona tiene un tipo de reto diferente. Resuélvelo para obtener una llave de acceso.</li>
+                    <li>Las llaves que recolectes se guardarán en tu progreso.</li>
+                    <li>Una vez con las 5 llaves, desbloquearás el repositorio final y el tesoro.</li>
+                </ol>
+            </div>
+            <button class="back-button" onclick="showScreen('main-menu')">Volver al Menú</button>
+        </div>
+        
+        <!-- Pantalla de Fin de Juego -->
+        <div id="final-screen" class="screen">
+            <div id="win-content">
+                <h1>¡Acceso Concedido!</h1>
+                <div class="trophy">🏆</div>
+                <p class="win-message">Has desbloqueado el repositorio maestro.</p>
+                <p class="win-message">El código fuente legendario es tuyo.</p>
+                <button class="game-button" onclick="showScreen('main-menu')">Volver al Menú Principal</button>
+            </div>
+            <div id="locked-content" style="display: none;">
+                <h1>Repositorio Bloqueado</h1>
+                <div class="locked-message">
+                    <h3>¡Aún no tienes todas las llaves de acceso!</h3>
+                    <p>Debes completar las 5 zonas del mapa para obtener el código fuente.</p>
+                    <button class="game-button" onclick="showScreen('game-screen')">Volver al Mapa</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<link rel="stylesheet" href="css/keyquest.css">
+<script src="js/keyquest.js"></script>
+</body>
+</html>
